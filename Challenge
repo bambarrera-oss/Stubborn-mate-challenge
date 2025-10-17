@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stubborn Mate Challenge Board</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  h1 {
+    color: #333;
+    text-align: center;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    width: 18vw;
+    max-width: 120px;
+    height: 80px;
+    vertical-align: middle;
+  }
+  td.checked {
+    background-color: #81c784;
+    color: white;
+    text-decoration: line-through;
+  }
+  .instructions {
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+  }
+  #score {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #333;
+  }
+  button {
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background-color: #1976d2;
+  }
+</style>
+</head>
+<body>
+  <h1>🧱 Stubborn Mate Challenge Board 🎲</h1>
+  <p class="instructions">Tap a square when your mate does it! First to a row yells "He’s fine!"</p>
+  <div id="score">Score: 0</div>
+  <table id="bingoBoard">
+    <tr>
+      <td>Said “I’m fine” while clearly not</td>
+      <td>Ignored advice from at least two people</td>
+      <td>Drank water voluntarily</td>
+      <td>Took an unexpected nap</td>
+      <td>Told a new story about an old injury</td>
+    </tr>
+    <tr>
+      <td>Claimed “it’ll heal on its own”</td>
+      <td>Googled symptoms instead of asking a doctor</td>
+      <td>Ate something actually healthy</td>
+      <td>Let someone else drive</td>
+      <td>Used the phrase “back in my day”</td>
+    </tr>
+    <tr>
+      <td>Wore shorts in cold weather</td>
+      <td>Pretended not to limp</td>
+      <td>Finally saw a GP</td>
+      <td>Bragged about “toughing it out”</td>
+      <td>Let someone fuss over him</td>
+    </tr>
+    <tr>
+      <td>Said “don’t make a fuss”</td>
+      <td>Got caught doing chores while ‘resting’</td>
+      <td>Tried to fix something while sick</td>
+      <td>Said “I don’t need help”</td>
+      <td>Actually listened to advice</td>
+    </tr>
+    <tr>
+      <td>Mentioned a past injury like a war story</td>
+      <td>Told a friend “stop worrying”</td>
+      <td>Took medication on time</td>
+      <td>Joked about their own stubbornness</td>
+      <td>Gave a thumbs-up to avoid a real answer</td>
+    </tr>
+  </table>
+  <button id="shareBtn">Share My Board</button>  <script>
+    let score = 0;
+    const scoreDisplay = document.getElementById('score');
+    const cells = document.querySelectorAll('td');
+
+    cells.forEach(cell => {
+      cell.addEventListener('click', () => {
+        cell.classList.toggle('checked');
+        if (cell.classList.contains('checked')) {
+          score++;
+        } else {
+          score--;
+        }
+        scoreDisplay.textContent = `Score: ${score}`;
+      });
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Stubborn Mate Challenge Board',
+        text: `I scored ${score} on the Stubborn Mate Challenge! Can you beat me? 🎲`,
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        alert('Sharing not supported on this device.');
+      }
+    });
+  </script></body>
+</html>
